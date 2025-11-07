@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Dynamic Product Listing</title>
+    <!-- Using Roboto for Blinkit's modern, clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Variables & Reset --- */
+        :root {
+            --primary-color: #05ac42; /* Blinkit Green */
+            --text-dark: #121212;
+            --text-medium: #6c6c6c;
+            --border-color: #e8e8e8;
+            --off-white: #f7f7f7;
+            --red-sale: #f52d56;
+            --blinkit-yellow: #FECD3B; /* Used for logo background */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            background-color: #fff;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #fff;
+            height: 70px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            min-width: 350px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-family: Arial, sans-serif; /* Simulating Blinkit's logo font */
+        }
+
+        .delivery-info {
+            font-size: 13px;
+            line-height: 1.2;
+            padding: 0 15px;
+            border-left: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .delivery-time {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .location {
+            font-size: 12px;
+            color: var(--text-medium);
+            max-width: 200px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+        }
+        
+        .arrow-down {
+            font-size: 8px;
+            margin-left: 4px;
+        }
+
+        .search-bar-container {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 10px 15px 10px 40px; /* Space for search icon */
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            background-color: var(--off-white);
+            outline: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%236c6c6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
+            background-repeat: no-repeat;
+            background-position: 10px center;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .login-btn {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-right: 10px;
+        }
+
+        .cart-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            width: 110px; 
+            justify-content: center;
+        }
+
+        .cart-btn:hover {
+            background-color: #008f75;
+        }
+
+        .cart-icon {
+            /* Using inline SVG for simplicity */
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+            margin-right: 5px;
+        }
+
+        /* --- Main Content Layout --- */
+        .main-content {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 30px;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 180px; 
+            flex-shrink: 0;
+            margin-right: 30px;
+            padding-top: 10px;
+            position: sticky;
+            top: 90px; 
+            align-self: flex-start;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color); /* Separator line */
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: background-color 0.1s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .category-icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            margin-right: 10px;
+            border: 1px solid var(--border-color);
+            background-color: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .category-icon-box img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .category-item.active {
+            color: var(--primary-color);
+            background-color: var(--off-white);
+            font-weight: 700;
+        }
+        
+        .category-item.active::before {
+            content: '';
+            position: absolute;
+            left: -30px; 
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .category-item:not(.active):hover {
+            background-color: #fcfcfc;
+        }
+
+
+        /* --- Products Container --- */
+        .products-container {
+            flex-grow: 1;
+            padding-right: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 columns as seen in the screenshot */
+            gap: 20px 15px; /* Vertical and horizontal gap */
+            padding-bottom: 20px;
+        }
+        
+        /* Adjust for smaller screens (responsiveness) */
+        @media (max-width: 1300px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .sidebar {
+                width: 150px;
+                margin-right: 20px;
+            }
+        }
+        @media (max-width: 700px) {
+             .header { padding: 10px 15px; }
+             .header-left { min-width: auto; }
+             .delivery-info { display: none; }
+             .search-bar-container { margin: 0 10px; max-width: 300px; }
+             .search-input { max-width: 100%; }
+             .main-content { padding: 15px; }
+             .sidebar { display: none; } /* Hide sidebar on small mobile */
+             .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* --- Product Card --- */
+        .product-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            position: relative;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--red-sale);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 0 0 8px 0; 
+            z-index: 10;
+        }
+
+        .card-image-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .product-image {
+            max-width: 90%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .delivery-text {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-medium);
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: 500;
+            height: 38px; /* Fixed height for text consistency */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* Limit to 2 lines */
+            line-clamp: 2; /* Standard property for compatibility */
+            -webkit-box-orient: vertical;
+        }
+
+        .product-pack {
+            font-size: 11px;
+            color: var(--text-medium);
+            margin-top: 5px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .price-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .price-row {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .current-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-right: 5px;
+        }
+
+        .old-price {
+            font-size: 12px;
+            color: var(--text-medium);
+            text-decoration: line-through;
+        }
+
+        .add-btn {
+            background: none;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 12px;
+            min-width: 70px;
+            height: 34px;
+        }
+        
+        .added-btn {
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            cursor: default;
+        }
+
+        .add-options-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            padding: 5px 10px;
+        }
+
+        .options-text {
+            font-size: 9px;
+            font-weight: 400;
+            margin-top: 2px;
+            color: var(--primary-color);
+        }
+
+        .add-btn:hover:not(.added-btn) {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        .add-options-btn:hover:not(.added-btn) .options-text {
+            color: #fff;
+        }
+        
+        /* Category Title */
+        .category-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding: 10px 0;
+        }
+        
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 50px;
+            text-align: center;
+            color: var(--text-medium);
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <a href=" index.html ">
+                    <svg width="134" height="30" viewBox="0 0 114 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.3342 7.186C16.2619 7.186 17.9832 7.66644 19.4978 8.62732C21.0262 9.57447 22.2242 10.9197 23.0917 12.663C23.9316 14.3377 24.3516 16.3075 24.3516 18.5724C24.3516 20.7687 23.9316 22.7316 23.0917 24.4612C22.2517 26.1908 21.0675 27.5429 19.5391 28.5175C17.9969 29.5058 16.2619 30 14.3342 30C12.9297 30 11.6078 29.7117 10.3685 29.1352C9.12927 28.5587 8.06901 27.7488 7.18775 26.7056V29.4852H0V0H7.18775V10.4598C8.06901 9.41661 9.12927 8.61359 10.3685 8.05079C11.6078 7.47426 12.9297 7.186 14.3342 7.186ZM12.1861 24.0494C13.2051 24.0494 14.1139 23.8161 14.9125 23.3493C15.7112 22.8826 16.3377 22.2306 16.7921 21.3933C17.2465 20.5697 17.4737 19.6294 17.4737 18.5724C17.4737 17.5429 17.2465 16.6095 16.7921 15.7721C16.3377 14.9348 15.7112 14.2828 14.9125 13.8161C14.1139 13.3493 13.2051 13.116 12.1861 13.116C11.2223 13.116 10.3617 13.3493 9.60432 13.8161C8.84699 14.269 8.2549 14.9073 7.82804 15.731C7.40118 16.5683 7.18775 17.5154 7.18775 18.5724C7.18775 19.6294 7.40118 20.5765 7.82804 21.4139C8.2549 22.2375 8.84699 22.8826 9.60432 23.3493C10.3617 23.8161 11.2223 24.0494 12.1861 24.0494Z" fill="#F8CB46"></path><path d="M25.3356 29.4852V0H32.5233V29.4852H25.3356Z" fill="#F8CB46"></path><path d="M34.5607 29.4852V7.68016H41.7071V29.4852H34.5607Z" fill="#F8CB46"></path><path d="M57.2319 7.186C58.7603 7.186 60.1372 7.5429 61.3627 8.25669C62.5882 8.95676 63.5521 9.94509 64.2544 11.2217C64.9291 12.512 65.2664 13.9739 65.2664 15.6074V29.4852H58.4092V17.2135C58.4092 16.4173 58.2508 15.7104 57.9341 15.0927C57.6312 14.4612 57.1974 13.9739 56.6329 13.6307C56.0821 13.2876 55.4349 13.116 54.6914 13.116C53.9891 13.116 53.3419 13.2876 52.7498 13.6307C52.1577 13.9602 51.6965 14.4132 51.366 14.9897C51.0218 15.5388 50.8496 16.1839 50.8496 16.9252L50.8083 29.4852H43.6619V7.68016H50.8083V10.1716C51.483 9.23816 52.3849 8.51064 53.5141 7.98902C54.6432 7.45367 55.8824 7.186 57.2319 7.186Z" fill="#F8CB46"></path><path d="M81.0597 17.2135L89.1769 29.4852H81.0597L76.3091 21.7639L74.1198 24.2965V29.4852H66.932V0H74.1198V16.2869L81.0184 7.68016H89.1356L81.0597 17.2135Z" fill="#F8CB46"></path><path d="M34.5569 0.00232667H41.7267V5.59207H34.5569V0.00232667Z" fill="#F8CB46"></path><path d="M90.3176 29.4198V7.61479H97.464V29.4198H90.3176Z" fill="#54B226"></path><path d="M112.575 23.2634L114 27.855C113.353 28.4727 112.534 28.9737 111.542 29.3581C110.564 29.7424 109.607 29.9346 108.671 29.9346C107.322 29.9346 106.117 29.6395 105.057 29.0492C103.996 28.4452 103.17 27.6079 102.578 26.5372C101.986 25.494 101.69 24.2929 101.69 22.9339V13.3183H98.819V7.61479H101.69V0.00241089H108.547V7.61479H113.071V13.3183H108.547V21.6161C108.547 22.3162 108.733 22.8859 109.105 23.3251C109.477 23.7644 109.952 23.984 110.53 23.984C110.943 23.984 111.329 23.9223 111.687 23.7987C112.045 23.6752 112.341 23.4967 112.575 23.2634Z" fill="#54B226"></path><path d="M90.2609 0.00241089H97.4307V5.59215H90.2609V0.00241089Z" fill="#54B226"></path></svg>
+                </a>
+                </div>
+            <div class="delivery-info">
+                <p class="delivery-time">Delivery in 15 minutes</p>
+                <p class="location">HCW/ QFR, Action Area I, Mohi <span class="arrow-down">▼</span></p>
+            </div>
+        </div>
+        <div class="search-bar-container">
+            <input type="text" class="search-input" placeholder="Search &quot;bread&quot;">
+        </div>
+        <div class="header-right">
+            <button class="login-btn">Login</button>
+            <button class="cart-btn">
+                <!-- Cart Icon SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                My Cart
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <aside class="sidebar">
+            <!-- Sidebar Navigation will be dynamically populated by JS -->
+            <nav class="category-nav" id="category-nav-container">
+                <!-- Dynamic Content Here -->
+            </nav>
+        </aside>
+
+        <section class="products-container">
+            <!-- Dynamic Category Title -->
+            <h1 class="category-title" id="current-category-title" aria-live="polite">Category</h1>
+            
+            <!-- Product Grid will be dynamically populated by JS -->
+            <div class="product-grid" id="product-grid-container">
+                <!-- Dynamic Content Here -->
+            </div>
+            
+            <!-- Empty space to simulate the partial next column -->
+            <div style="height: 100px;"></div>
+        </section>
+    </main>
+    
+    <script>
+        // --- DATA ---
+        const categoryData = [
+            { id: 'vegetables', name: 'Fresh Vegetables', iconColor: '#e6f6f3', iconText: 'V' },
+            { id: 'fruits', name: 'Fresh Fruits', iconColor: '#f7e6f6', iconText: 'F' },
+            { id: 'milk', name: 'Milk & Dairy', iconColor: '#f6f0e6', iconText: 'M' },
+            { id: 'snacks', name: 'Snacks & Munchies', iconColor: '#e6e6f6', iconText: 'S' },
+            { id: 'drinks', name: 'Cold Drinks & Juices', iconColor: '#e6f0f6', iconText: 'J' },
+            { id: 'eggs', name: 'Eggs, Meat & Fish', iconColor: '#f6e6e6', iconText: 'E' },
+            { id: 'pet', name: 'Pet Care', iconColor: '#e6f6e6', iconText: 'P' },
+        ];
+
+        const productsData = [
+            // --- Fresh Vegetables ---
+            { id: 1, categoryId: 'vegetables', name: 'Onion (Pyaaj) (0.95-1.05) kg', pack: '1 kg', currentPrice: 33, oldPrice: 44, discount: 25, options: 1, imgText: 'Onion', img: 'images/veg/onion.avif' },
+            { id: 2, categoryId: 'vegetables', name: 'Desi Tomato - 500 g (Tamatar)', pack: '500 g', currentPrice: 33, oldPrice: 42, discount: 22, options: 2, imgText: 'Tomato', img: 'images/veg/tomato.avif' },
+            { id: 3, categoryId: 'vegetables', name: 'Chandramukhi Potato (Alu) (0.95-1.05) kg', pack: '1 kg', currentPrice: 35, oldPrice: 46, discount: 25, options: 2, imgText: 'Potato', img: 'images/veg/potato.avif' },
+            { id: 4, categoryId: 'vegetables', name: 'Green Chilli 100 g (Lanka)', pack: '100 g', currentPrice: 15, oldPrice: 18, discount: 26, options: 1, imgText: 'Chilli', img: 'images/veg/chilli.avif' },
+            { id: 5, categoryId: 'vegetables', name: 'Green Cucumber (500-700) g', pack: '500 g', currentPrice: 58, oldPrice: 82, discount: 26, options: 1, imgText: 'Cucumber', img: 'images/veg/cucumber.avif' },
+            { id: 6, categoryId: 'vegetables', name: 'Ginger (Adrak) 200 g', pack: '200 g', currentPrice: 34, oldPrice: 47, discount: 20, options: 1, imgText: 'Ginger', img: 'images/veg/ginger.avif' },
+
+            // --- Fresh Fruits ---
+            { id: 7, categoryId: 'fruits', name: 'Premium Banana Yelakki (Kela)', pack: '1 kg', currentPrice: 48, oldPrice: 60, discount: 20, options: 1, imgText: 'Banana', img: 'images/veg/banana.avif' },
+            { id: 8, categoryId: 'fruits', name: 'Fresh Watermelon (Tarbuj) (2.5-3.5) kg', pack: '1 unit', currentPrice: 125, oldPrice: 160, discount: 21, options: 1, imgText: 'Melon', img: 'images/veg/melon.avif' },
+            { id: 9, categoryId: 'fruits', name: 'Imported Green Grapes (Angoor) 500 g', pack: '500 g', currentPrice: 99, oldPrice: 130, discount: 24, options: 1, imgText: 'Grapes', img: 'images/veg/grapes.avif' },
+            { id: 10, categoryId: 'fruits', name: 'Fresh Mango Banganapalli 1 kg', pack: '1 kg', currentPrice: 189, oldPrice: 220, discount: 14, options: 1, imgText: 'Mango', img: 'images/veg/mango.avif' },
+            { id: 11, categoryId: 'fruits', name: 'Fresh Guava (Amrud) 500 g', pack: '500 g', currentPrice: 55, oldPrice: 70, discount: 21, options: 1, imgText: 'Guava', img: 'images/veg/guava.avif' },
+            { id: 12, categoryId: 'fruits', name: 'Kiwi (Imported) Pack of 3', pack: 'Pack of 3', currentPrice: 140, oldPrice: 180, discount: 22, options: 1, imgText: 'Kiwi', img: 'images/veg/kiwi.avif' },
+
+
+            // --- Milk & Dairy ---
+            { id: 13, categoryId: 'milk', name: 'Amul Taaza Homogenised Toned Milk', pack: '1 L Pouch', currentPrice: 66, oldPrice: 66, discount: 0, options: 1, imgText: 'Milk' },
+            { id: 14, categoryId: 'milk', name: 'Nestle Everyday Dairy Whitener', pack: '400 g Pouch', currentPrice: 210, oldPrice: 230, discount: 8, options: 1, imgText: 'Whitener' },
+            { id: 15, categoryId: 'milk', name: 'Amul Salted Butter Cubes', pack: '100 g', currentPrice: 65, oldPrice: 65, discount: 0, options: 1, imgText: 'Butter' },
+            { id: 16, categoryId: 'milk', name: 'Curd/Dahi Fresh and Thick', pack: '400 g', currentPrice: 50, oldPrice: 50, discount: 0, options: 1, imgText: 'Curd' },
+            
+            // --- Snacks & Munchies ---
+            { id: 17, categoryId: 'snacks', name: 'Lay\'s Potato Chips - American Style Cream & Onion', pack: '115 g', currentPrice: 45, oldPrice: 50, discount: 10, options: 1, imgText: 'Lays' },
+            { id: 18, categoryId: 'snacks', name: 'Haldiram\'s Bikaneri Bhujia', pack: '400 g', currentPrice: 90, oldPrice: 100, discount: 10, options: 1, imgText: 'Bhujia' },
+        ];
+        
+        // --- DOM Elements ---
+        const productGrid = document.getElementById('product-grid-container');
+        const categoryNav = document.getElementById('category-nav-container');
+        const categoryTitle = document.getElementById('current-category-title');
+
+        // --- Functions ---
+        
+        /**
+         * Renders the product cards for the given category ID.
+         * @param {string} categoryId - The ID of the category to display.
+         * @param {string} categoryName - The display name of the category.
+         */
+        function renderProducts(categoryId, categoryName) {
+            // 1. Clear the previous grid
+            productGrid.innerHTML = '';
+            
+            // 2. Update the main title
+            categoryTitle.textContent = categoryName;
+
+            // FIX: Find the current category object to get color/icon info
+            const currentCategory = categoryData.find(c => c.id === categoryId);
+            if (!currentCategory) return; // Safely exit if category isn't found
+            
+            // Get the background color hex string (e.g., 'e6f6f3') for the placeholder image
+            const bgColorHex = currentCategory.iconColor.substring(1); 
+
+            // 3. Filter products
+            const filteredProducts = productsData.filter(p => p.categoryId === categoryId);
+
+            if (filteredProducts.length === 0) {
+                productGrid.innerHTML = '<div class="empty-state">No products available in this category.</div>';
+                return;
+            }
+
+            // 4. Generate HTML for each product
+            const productHtml = filteredProducts.map(product => {
+                const isDiscounted = product.discount > 0;
+                const optionsButtonClass = product.options > 1 ? 'add-options-btn' : '';
+                
+                // prefer local AVIF image when present; fallback to placeholder with category color
+                const imgSrc = product.img ? product.img : `https://placehold.co/240x240/${bgColorHex}/000?text=${encodeURIComponent(product.imgText)}`;
+
+                return `
+                    <div class="product-card">
+                        ${isDiscounted ? `<span class="badge">${product.discount}% OFF</span>` : ''}
+                        <div class="card-image-box">
+                            <img src="${imgSrc}" alt="${product.name}" class="product-image">
+                        </div>
+                         <p class="delivery-text">⏰ 15 MINS</p>
+                         <h3 class="product-name">${product.name}</h3>
+                         <p class="product-pack">${product.pack}</p>
+                         <div class="product-footer">
+                            <div class="price-box">
+                                <div class="price-row">
+                                    <span class="current-price">₹${product.currentPrice}</span>
+                                    ${isDiscounted ? `<span class="old-price">₹${product.oldPrice}</span>` : ''}
+                                </div>
+                            </div>
+                            <button 
+                                class="add-btn ${optionsButtonClass}" 
+                                data-product-id="${product.id}"
+                                onclick="addToCart(this)">
+                                ADD 
+                                ${product.options > 1 ? `<span class="options-text">${product.options} options</span>` : ''}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            productGrid.innerHTML = productHtml;
+            
+            // 5. Add a few empty placeholder cards to match the screenshot's visual flow (5 columns)
+            for (let i = 0; i < 5; i++) {
+                 productGrid.innerHTML += '<div class="product-card next-product-placeholder" style="border: none; box-shadow: none;"></div>';
+            }
+        }
+        
+        /**
+         * Renders the category sidebar navigation.
+         * Sets up the click handlers for dynamic rendering.
+         */
+        function renderSidebar() {
+            categoryNav.innerHTML = categoryData.map(category => {
+                return `
+                    <a href="#" class="category-item" data-category-id="${category.id}" 
+                       onclick="switchCategory(event, '${category.id}', '${category.name}')">
+                        <div class="category-icon-box" style="background-color: ${category.iconColor};">
+                            <!-- Placeholder image/icon -->
+                            <img src="https://placehold.co/18x18/${category.iconColor.substring(1)}/fff?text=${category.iconText}" alt="${category.name}">
+                        </div>
+                        ${category.name}
+                    </a>
+                `;
+            }).join('');
+        }
+        
+        /**
+         * Switches the active state in the sidebar and calls renderProducts.
+         */
+        function switchCategory(event, categoryId, categoryName) {
+            event.preventDefault(); // Stop the link from navigating
+            
+            // Remove 'active' class from all links
+            const categoryItems = document.querySelectorAll('.category-item');
+            for (const item of categoryItems) {
+                item.classList.remove('active');
+            }
+
+            // Add 'active' class to the clicked link
+            event.currentTarget.classList.add('active');
+            
+            // Render the new product set
+            renderProducts(categoryId, categoryName);
+        }
+        
+        // Simple JavaScript for button interactivity (simulating ADD to ADDED state)
+        function addToCart(button) {
+            if (button.classList.contains('added-btn')) return;
+
+            const originalText = button.innerHTML;
+            const originalClasses = button.className;
+
+            // Change button state to "ADDED"
+            button.innerHTML = 'ADDED';
+            button.classList.add('added-btn');
+            button.disabled = true;
+
+            // Revert state after a short delay (optional, but good for demo)
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.className = originalClasses.replace(' added-btn', '');
+                button.disabled = false;
+            }, 1200);
+        }
+        
+        // --- Initialization on Load ---
+        window.onload = function() {
+            renderSidebar();
+            
+            // Set default active category and render its products
+            const defaultCategory = categoryData[0];
+            const defaultElement = document.querySelector(`[data-category-id="${defaultCategory.id}"]`);
+            if (defaultElement) {
+                defaultElement.classList.add('active');
+            }
+            renderProducts(defaultCategory.id, defaultCategory.name);
+        };
+    </script>
+</body>
+</html>

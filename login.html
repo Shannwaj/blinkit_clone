@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Login/Signup UI</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- <button id="openModal" class="trigger-btn">Open Login/Signup</button> -->
+
+    <!-- <div class="modal-overlay" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div> -->
+            <div class="modal-body">
+                <div class="brand-badge">
+                    <span class="blinkit-logo-text">blinkit</span>
+                </div>
+
+                <h2>India's last minute app</h2>
+                <p class="subtitle">Log in or Sign up</p>
+
+                <div class="input-group">
+                    <label for="mobile" class="input-label">Mobile Number</label>
+                    <div class="mobile-input-container">
+                        <span class="country-code">+91</span>
+                        <input type="tel" id="mobile" class="mobile-input" placeholder="Enter mobile number" maxlength="10">
+                    </div>
+                </div>
+
+                <button class="action-btn" id="continueButton" disabled>Continue</button>
+
+                <p class="terms-text">
+                    By continuing, you agree to our <a href="#">Terms of service</a> & <a href="#">Privacy policy</a>
+                </p>
+
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                <button class="social-btn google-btn">
+                    <img src="images/icons8-google-plus-30.png" alt="Google"> Continue with Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Minimal JS for Modal and Button logic (Best Practice)
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('authModal');
+            const openBtn = document.getElementById('openModal');
+            const closeBtn = document.getElementById('closeModal');
+            const mobileInput = document.getElementById('mobile');
+            const continueBtn = document.getElementById('continueButton');
+
+            openBtn.onclick = () => { modal.style.display = 'flex'; };
+            closeBtn.onclick = () => { modal.style.display = 'none'; };
+            modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+            // Enable/Disable Continue button
+            mobileInput.oninput = () => {
+                const isValid = mobileInput.value.length === 10 && /^\d+$/.test(mobileInput.value);
+                continueBtn.disabled = !isValid;
+            };
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit - Add to Cart</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for Blinkit feel */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f5f8;
+        }
+        /* Style for the fixed cart summary on desktop */
+        @media (min-width: 1024px) {
+            .cart-summary-lg {
+                position: sticky;
+                top: 20px;
+                height: calc(100vh - 40px);
+            }
+        }
+        /* Custom button styling */
+        .add-btn {
+            transition: all 0.2s;
+        }
+        .add-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="logo">
+                <a href="index.html">
+                    <svg width="134" height="30" viewBox="0 0 114 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.3342 7.186C16.2619 7.186 17.9832 7.66644 19.4978 8.62732C21.0262 9.57447 22.2242 10.9197 23.0917 12.663C23.9316 14.3377 24.3516 16.3075 24.3516 18.5724C24.3516 20.7687 23.9316 22.7316 23.0917 24.4612C22.2517 26.1908 21.0675 27.5429 19.5391 28.5175C17.9969 29.5058 16.2619 30 14.3342 30C12.9297 30 11.6078 29.7117 10.3685 29.1352C9.12927 28.5587 8.06901 27.7488 7.18775 26.7056V29.4852H0V0H7.18775V10.4598C8.06901 9.41661 9.12927 8.61359 10.3685 8.05079C11.6078 7.47426 12.9297 7.186 14.3342 7.186ZM12.1861 24.0494C13.2051 24.0494 14.1139 23.8161 14.9125 23.3493C15.7112 22.8826 16.3377 22.2306 16.7921 21.3933C17.2465 20.5697 17.4737 19.6294 17.4737 18.5724C17.4737 17.5429 17.2465 16.6095 16.7921 15.7721C16.3377 14.9348 15.7112 14.2828 14.9125 13.8161C14.1139 13.3493 13.2051 13.116 12.1861 13.116C11.2223 13.116 10.3617 13.3493 9.60432 13.8161C8.84699 14.269 8.2549 14.9073 7.82804 15.731C7.40118 16.5683 7.18775 17.5154 7.18775 18.5724C7.18775 19.6294 7.40118 20.5765 7.82804 21.4139C8.2549 22.2375 8.84699 22.8826 9.60432 23.3493C10.3617 23.8161 11.2223 24.0494 12.1861 24.0494Z" fill="#F8CB46"></path><path d="M25.3356 29.4852V0H32.5233V29.4852H25.3356Z" fill="#F8CB46"></path><path d="M34.5607 29.4852V7.68016H41.7071V29.4852H34.5607Z" fill="#F8CB46"></path><path d="M57.2319 7.186C58.7603 7.186 60.1372 7.5429 61.3627 8.25669C62.5882 8.95676 63.5521 9.94509 64.2544 11.2217C64.9291 12.512 65.2664 13.9739 65.2664 15.6074V29.4852H58.4092V17.2135C58.4092 16.4173 58.2508 15.7104 57.9341 15.0927C57.6312 14.4612 57.1974 13.9739 56.6329 13.6307C56.0821 13.2876 55.4349 13.116 54.6914 13.116C53.9891 13.116 53.3419 13.2876 52.7498 13.6307C52.1577 13.9602 51.6965 14.4132 51.366 14.9897C51.0218 15.5388 50.8496 16.1839 50.8496 16.9252L50.8083 29.4852H43.6619V7.68016H50.8083V10.1716C51.483 9.23816 52.3849 8.51064 53.5141 7.98902C54.6432 7.45367 55.8824 7.186 57.2319 7.186Z" fill="#F8CB46"></path><path d="M81.0597 17.2135L89.1769 29.4852H81.0597L76.3091 21.7639L74.1198 24.2965V29.4852H66.932V0H74.1198V16.2869L81.0184 7.68016H89.1356L81.0597 17.2135Z" fill="#F8CB46"></path><path d="M34.5569 0.00232667H41.7267V5.59207H34.5569V0.00232667Z" fill="#F8CB46"></path><path d="M90.3176 29.4198V7.61479H97.464V29.4198H90.3176Z" fill="#54B226"></path><path d="M112.575 23.2634L114 27.855C113.353 28.4727 112.534 28.9737 111.542 29.3581C110.564 29.7424 109.607 29.9346 108.671 29.9346C107.322 29.9346 106.117 29.6395 105.057 29.0492C103.996 28.4452 103.17 27.6079 102.578 26.5372C101.986 25.494 101.69 24.2929 101.69 22.9339V13.3183H98.819V7.61479H101.69V0.00241089H108.547V7.61479H113.071V13.3183H108.547V21.6161C108.547 22.3162 108.733 22.8859 109.105 23.3251C109.477 23.7644 109.952 23.984 110.53 23.984C110.943 23.984 111.329 23.9223 111.687 23.7987C112.045 23.6752 112.341 23.4967 112.575 23.2634Z" fill="#54B226"></path><path d="M90.2609 0.00241089H97.4307V5.59215H90.2609V0.00241089Z" fill="#54B226"></path></svg>
+                </a>
+                </div>
+            <div class="flex items-center space-x-4">
+                <button id="mobile-cart-btn" class="lg:hidden p-2 rounded-full bg-green-500 text-white hover:bg-green-600 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="mobile-cart-count" class="absolute top-2 right-2 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="lg:grid lg:grid-cols-3 lg:gap-8">
+
+            <!-- Product List (Col 1 & 2 on Desktop, Full on Mobile/Tablet) -->
+            <section class="lg:col-span-2 space-y-6">
+                <h2 class="text-2xl font-bold text-gray-700 mb-4">Daily Essentials</h2>
+                <div id="product-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    <!-- Product cards will be injected here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Cart Summary (Col 3 on Desktop, Fixed Footer on Mobile) -->
+            <!-- Desktop/Tablet Cart Summary (Visible on large screens) -->
+            <aside id="desktop-cart-summary" class="hidden lg:block lg:col-span-1">
+                <div class="bg-white p-6 rounded-xl shadow-lg cart-summary-lg overflow-y-auto">
+                    <h2 class="text-xl font-bold mb-4 border-b pb-2">Your Cart</h2>
+                    <div id="cart-items-list" class="space-y-4">
+                        <!-- Cart items will be injected here -->
+                        <p id="empty-cart-message" class="text-gray-500 text-center py-4">Your cart is empty.</p>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t">
+                        <div class="flex justify-between font-semibold text-lg mb-2">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal">₹0.00</span>
+                        </div>
+                        <div class="text-sm text-gray-500 mb-4">
+                            Taxes and delivery charges calculated at checkout.
+                        </div>
+                        <button id="checkout-btn" class="w-full bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600 transition add-btn" disabled>
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Mobile Fixed Cart Footer (Visible on mobile/tablet) -->
+    <div id="mobile-cart-footer" class="fixed inset-x-0 bottom-0 bg-white p-4 shadow-2xl border-t lg:hidden z-20">
+        <div class="flex justify-between items-center">
+            <div class="flex flex-col">
+                <span id="mobile-footer-total-items" class="text-sm font-medium text-gray-600">0 Items</span>
+                <span id="mobile-footer-subtotal" class="text-xl font-bold text-green-700">₹0.00</span>
+            </div>
+            <button id="mobile-checkout-btn" class="w-2/3 bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600 transition add-btn" disabled>
+                View Cart & Checkout
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal for Mobile Cart View (Hidden by default) -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden items-center justify-center">
+        <div class="bg-white w-11/12 max-w-md rounded-xl shadow-2xl p-6 relative max-h-[90vh] flex flex-col">
+            <h2 class="text-2xl font-bold mb-4">Your Cart</h2>
+            
+            <!-- Cart Items Container (Scrollable) -->
+            <div id="modal-cart-items-list" class="flex-grow overflow-y-auto space-y-4 py-2 border-y my-2">
+                <!-- Items list goes here -->
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="mt-4 pt-2">
+                <div class="flex justify-between font-semibold text-lg mb-4">
+                    <span>Subtotal:</span>
+                    <span id="modal-cart-subtotal" class="text-green-700">₹0.00</span>
+                </div>
+                <button id="modal-checkout-btn" class="w-full bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600 transition add-btn" disabled>
+                    Proceed to Checkout
+                </button>
+                <button id="modal-close-btn" class="w-full mt-2 text-gray-600 py-2 rounded-lg border hover:bg-gray-100 transition">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Cart Logic -->
+    <script>
+        // --- Mock Product Data ---
+        const products = [
+            { id: 'p001', name: 'Fresh Banana (1Kg)', price: 60, imageUrl: 'https://placehold.co/100x100/4ade80/fff?text=Banana', unit: '1 Kg' },
+            { id: 'p002', name: 'Organic Milk', price: 95, imageUrl: 'https://placehold.co/100x100/4ade80/fff?text=Milk', unit: '1 Litre' },
+            { id: 'p003', name: 'Onions', price: 45, imageUrl: 'https://placehold.co/100x100/4ade80/fff?text=Onion', unit: '1 Kg' },
+            { id: 'p004', name: 'Whole Wheat Bread', price: 40, imageUrl: 'https://placehold.co/100x100/4ade80/fff?text=Bread', unit: '400g' },
+            { id: 'p005', name: 'Apples (Fuji)', price: 180, imageUrl: 'https://placehold.co/100x100/4ade80/fff?text=Apple', unit: '4 pcs' },
+            { id: 'p006', name: 'Cooking Oil', price: 150, imageUrl: 'https://placehold.co/100x100/4ade80/fff?text=Oil', unit: '1 Litre' },
+        ];
+
+        // --- Cart State (In-Memory Simulation) ---
+        // In a real application, this would be backed by Firestore and listened to via onSnapshot.
+        let cart = {}; // { 'p001': 2, 'p004': 1, ... }
+        
+        // --- DOM Element Cache ---
+        const productList = document.getElementById('product-list');
+        const desktopCartItemsList = document.getElementById('cart-items-list');
+        const mobileCartItemsList = document.getElementById('modal-cart-items-list');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        const mobileFooterSubtotal = document.getElementById('mobile-footer-subtotal');
+        const mobileFooterTotalItems = document.getElementById('mobile-footer-total-items');
+        const mobileCartCount = document.getElementById('mobile-cart-count');
+        const cartModal = document.getElementById('cart-modal');
+        const modalCartSubtotal = document.getElementById('modal-cart-subtotal');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const mobileCheckoutBtn = document.getElementById('mobile-checkout-btn');
+        const modalCheckoutBtn = document.getElementById('modal-checkout-btn');
+        
+        /**
+         * Finds a product by its ID.
+         * @param {string} id - Product ID
+         * @returns {Object|undefined} Product object
+         */
+        function getProductById(id) {
+            return products.find(p => p.id === id);
+        }
+
+        /**
+         * Updates the cart state and triggers a re-render.
+         * @param {string} productId - ID of the product.
+         * @param {number} quantityChange - +1 for add, -1 for remove.
+         */
+        function updateCart(productId, quantityChange) {
+            let currentQuantity = cart[productId] || 0;
+            const newQuantity = currentQuantity + quantityChange;
+
+            if (newQuantity > 0) {
+                cart[productId] = newQuantity;
+            } else {
+                delete cart[productId];
+            }
+            
+            // Re-render the UI components
+            renderProductList();
+            renderCart();
+        }
+
+        // Event listener delegation for all product interactions
+        productList.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-product-id][data-action]');
+            if (!btn) return;
+
+            const productId = btn.dataset.productId;
+            const action = btn.dataset.action;
+
+            if (action === 'add') {
+                updateCart(productId, 1);
+            } else if (action === 'remove') {
+                updateCart(productId, -1);
+            }
+        });
+        
+        // Event listener delegation for cart items (desktop and modal)
+        function handleCartInteraction(e) {
+            const btn = e.target.closest('[data-product-id][data-action]');
+            if (!btn) return;
+
+            const productId = btn.dataset.productId;
+            const action = btn.dataset.action;
+
+            if (action === 'add') {
+                updateCart(productId, 1);
+            } else if (action === 'remove') {
+                updateCart(productId, -1);
+            }
+        }
+
+        desktopCartItemsList.addEventListener('click', handleCartInteraction);
+        mobileCartItemsList.addEventListener('click', handleCartInteraction);
+
+        /**
+         * Creates the HTML string for the quantity control (Add/Counter).
+         * @param {string} productId
+         * @returns {string} HTML string
+         */
+        function createQuantityControl(productId) {
+            const quantity = cart[productId] || 0;
+
+            if (quantity === 0) {
+                // ADD button
+                return `
+                    <button data-product-id="${productId}" data-action="add"
+                        class="add-btn w-full bg-green-500 text-white text-sm font-semibold py-2 rounded-lg hover:bg-green-600 transition">
+                        Add
+                    </button>
+                `;
+            } else {
+                // Counter control
+                return `
+                    <div class="flex items-center justify-between bg-green-500 rounded-lg text-white">
+                        <button data-product-id="${productId}" data-action="remove"
+                            class="p-2 w-1/3 hover:bg-green-600 rounded-l-lg transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                            </svg>
+                        </button>
+                        <span class="font-semibold text-sm">${quantity}</span>
+                        <button data-product-id="${productId}" data-action="add"
+                            class="p-2 w-1/3 hover:bg-green-600 rounded-r-lg transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }
+        }
+        
+        /**
+         * Renders the main product list with updated quantity controls.
+         */
+        function renderProductList() {
+            productList.innerHTML = products.map(product => {
+                const quantityControlHtml = createQuantityControl(product.id);
+                const isAddedClass = cart[product.id] ? 'border-2 border-green-500 shadow-md' : 'border border-gray-200';
+
+                return `
+                    <div class="bg-white rounded-xl p-3 shadow-sm ${isAddedClass} transition duration-150">
+                        <img src="${product.imageUrl}" 
+                             alt="${product.name}" 
+                             class="w-full h-24 object-contain rounded-lg mb-2" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/34d399/fff?text=Item';"
+                        >
+                        <p class="text-sm text-gray-400 truncate">${product.unit}</p>
+                        <h3 class="text-base font-semibold truncate mb-1" title="${product.name}">${product.name}</h3>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-gray-800">₹${product.price.toFixed(2)}</span>
+                        </div>
+                        ${quantityControlHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Creates the HTML for a single cart item summary line.
+         * @param {Object} product - The product object.
+         * @param {number} quantity - Quantity in cart.
+         * @param {boolean} isModal - If rendering for the mobile modal view.
+         * @returns {string} HTML string
+         */
+        function createCartItemHtml(product, quantity, isModal) {
+            const total = product.price * quantity;
+            return `
+                <div class="flex items-center ${isModal ? 'p-1' : 'border-b last:border-b-0 pb-3'}">
+                    <!-- Image/Details -->
+                    <div class="flex-shrink-0 mr-3">
+                        <img src="${product.imageUrl}" 
+                             alt="${product.name}" 
+                             class="w-12 h-12 object-contain rounded-md" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/50x50/34d399/fff?text=Item';"
+                        >
+                    </div>
+                    
+                    <div class="flex-grow">
+                        <h4 class="text-sm font-semibold truncate">${product.name}</h4>
+                        <p class="text-xs text-gray-500">₹${product.price.toFixed(2)}/item</p>
+                    </div>
+
+                    <!-- Quantity Control -->
+                    <div class="flex items-center space-x-2 bg-gray-100 rounded-lg text-green-700 font-semibold p-1">
+                        <button data-product-id="${product.id}" data-action="remove"
+                            class="text-green-500 hover:text-green-700 p-1 rounded-full transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" /></svg>
+                        </button>
+                        <span class="text-sm w-4 text-center">${quantity}</span>
+                        <button data-product-id="${product.id}" data-action="add"
+                            class="text-green-500 hover:text-green-700 p-1 rounded-full transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                        </button>
+                    </div>
+
+                    <!-- Item Total -->
+                    <span class="ml-4 font-bold text-sm text-right flex-shrink-0 w-16">
+                        ₹${total.toFixed(2)}
+                    </span>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders both the desktop cart summary and the mobile cart modal.
+         */
+        function renderCart() {
+            let totalItems = 0;
+            let subtotal = 0;
+            const itemIds = Object.keys(cart).filter(id => cart[id] > 0);
+            
+            // Generate HTML for cart items
+            const cartHtmlDesktop = [];
+            const cartHtmlMobile = [];
+
+            for (const productId of itemIds) {
+                const product = getProductById(productId);
+                const quantity = cart[productId];
+                
+                if (product && quantity > 0) {
+                    const itemTotal = product.price * quantity;
+                    subtotal += itemTotal;
+                    totalItems += quantity;
+                    
+                    cartHtmlDesktop.push(createCartItemHtml(product, quantity, false));
+                    cartHtmlMobile.push(createCartItemHtml(product, quantity, true));
+                }
+            }
+            
+            const isCartEmpty = totalItems === 0;
+
+            // --- Update Desktop Cart ---
+            desktopCartItemsList.innerHTML = cartHtmlDesktop.join('');
+            emptyCartMessage.style.display = isCartEmpty ? 'block' : 'none';
+
+            // --- Update Mobile Modal Cart ---
+            mobileCartItemsList.innerHTML = cartHtmlMobile.join('') || '<p class="text-gray-500 text-center py-4">Your cart is empty.</p>';
+            modalCartSubtotal.textContent = `₹${subtotal.toFixed(2)}`;
+
+            // --- Update Summary Totals (Desktop & Mobile Footer) ---
+            const formattedSubtotal = `₹${subtotal.toFixed(2)}`;
+            
+            cartSubtotal.textContent = formattedSubtotal;
+            mobileFooterSubtotal.textContent = formattedSubtotal;
+            mobileFooterTotalItems.textContent = `${totalItems} ${totalItems === 1 ? 'Item' : 'Items'}`;
+            mobileCartCount.textContent = totalItems;
+            mobileCartCount.classList.toggle('hidden', isCartEmpty);
+
+            // --- Update Checkout Button States ---
+            checkoutBtn.disabled = isCartEmpty;
+            mobileCheckoutBtn.disabled = isCartEmpty;
+            modalCheckoutBtn.disabled = isCartEmpty;
+        }
+
+        // --- Modal Control ---
+        document.getElementById('mobile-cart-btn').addEventListener('click', () => {
+            cartModal.classList.remove('hidden');
+            cartModal.classList.add('flex');
+            renderCart(); // Ensure modal is up-to-date
+        });
+
+        document.getElementById('modal-close-btn').addEventListener('click', () => {
+            cartModal.classList.add('hidden');
+            cartModal.classList.remove('flex');
+        });
+        
+        // Close modal when clicking outside (on the overlay)
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.add('hidden');
+                cartModal.classList.remove('flex');
+            }
+        });
+
+        // Initial render
+        window.onload = () => {
+            renderProductList();
+            renderCart();
+            
+            // Optional: Simulate initial cart load
+            updateCart('p001', 2);
+            updateCart('p004', 1);
+        };
+        
+        // --- IMPORTANT NOTE ON DATA PERSISTENCE ---
+        /*
+        A true collaborative web application requires persistent, secure storage.
+        If this were a production application, the in-memory 'cart' object would be replaced
+        by real-time data from Firestore. The setup would look like this:
+
+        // Imports (not needed for this HTML file, but for context)
+        // import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        // import { getFirestore, doc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // ... (auth setup to get userId)
+
+        // const cartRef = doc(db, 'artifacts', appId, 'users', userId, 'cart', 'current');
+        
+        // onSnapshot(cartRef, (doc) => {
+        //    if (doc.exists()) {
+        //        cart = doc.data().items || {}; 
+        //        renderProductList();
+        //        renderCart();
+        //    }
+        // });
+        
+        // updateCart function would use updateDoc(cartRef, { items: newCartObject });
+        */
+    </script>
+</body>
+</html>
